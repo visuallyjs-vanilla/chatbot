@@ -1,4 +1,4 @@
-import { nodeTypes, ACTION_CHOICE, ACTION_INPUT, ACTION_MESSAGE, ACTION_TEST } from "./constants";
+import { nodeTypes, ACTION_AI, ACTION_CHOICE, ACTION_INPUT, ACTION_MESSAGE, ACTION_TEST } from "./constants";
 import {Surface, Palette, type BrowserElement} from "@visuallyjs/browser-ui";
 
 // the template for the palette's content. You can also draw this out statically in your HTML.
@@ -38,6 +38,12 @@ export function attachPalette(surface:Surface) {
                     ]
                 })
             }
+            if(type === ACTION_AI) Object.assign(base, {
+                label:'Analyze & Respond',model:'gpt-4o-mini',
+                systemPrompt:'You are a customer support triage assistant. Summarize the user issue and maintain a polite tone.',
+                userPrompt:'User input: {{last_user_message}}',temperature:0.7,maxTokens:256,outputVariable:'ai_response',
+                choices:[{id:'out_success',label:'On Success'},{id:'out_error',label:'On Failure'}]
+            })
             return base
         }
     })

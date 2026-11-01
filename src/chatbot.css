@@ -1,25 +1,32 @@
 :root {
+    --bg-chatbot-start: #10B981;   /* Emerald 500 - GREEN */
+    --bg-chatbot-end: #F43F5E;     /* Rose 500 - RED */
+    --bg-chatbot-message: #3B82F6; /* Blue 500 - BLUE */
+    --bg-chatbot-choice: #F59E0B;  /* Amber 500 - ORANGE */
+    --bg-chatbot-input: #8B5CF6;   /* Violet 500 - PURPLE */
+    --bg-chatbot-test: #EC4899;    /* Pink 500 - PINK */
+    --bg-chatbot-ai: #6B46C1;      /* Deep Purple 600 */
 
-    --bg-chatbot-start: #2B6CB0;
-    --bg-chatbot-end: #2F855A;
-    --bg-chatbot-message: #4299E1;
-    --bg-chatbot-choice: #408391;
-    --bg-chatbot-input: #3e47a8;
-    --bg-chatbot-test: #85408e;
-
-    --bg-chatbot-delete: #E53E3E;
-    --bg-chatbot-choice-option: #f8f8f8;
-    --bg-chatbot-test-option: #f8f8f8;
-}
-
-body * {
-    font-family:sans-serif;
+    --bg-chatbot-delete: #EF4444;  /* Red 500 */
+    --bg-chatbot-choice-option: #F9FAFB; /* Gray 50 */
+    --bg-chatbot-test-option: #F9FAFB;
+    --text-main: #1F2937;          /* Gray 800 */
+    --text-muted: #6B7280;        /* Gray 500 */
+    --border-color: #E5E7EB;      /* Gray 200 */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .vjs-chatbot {
     display:flex;
-    height:100vh;
-    font-family: sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+    background-color: #F3F4F6;
+}
+
+.vjs-surface {
+    height:80vh;
 }
 
 .vjs-chatbot-canvas {
@@ -28,23 +35,33 @@ body * {
 }
 
 .vjs-chatbot-rhs {
-    padding:0.5rem;
-    border-left:1px solid #CCC;
-    flex-basis: 250px;
+    padding: 1.25rem;
+    border-left: 1px solid var(--border-color);
+    flex-basis: 300px;
+    background-color: white;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
 }
 
 .vjs-controls {
     position:absolute;
-    left:1rem;
-    top:1rem;
-    z-index:50;
+    left:1.25rem;
+    top:1.25rem;
+    display: flex;
 }
 
 .vjs-miniview {
     position:absolute;
-    bottom:1rem;
-    left:1rem;
-    z-index:50;
+    bottom:1.25rem;
+    left:1.25rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
 }
 
 [vjs-miniview-type='choice'] {
@@ -71,62 +88,82 @@ body * {
     background-color: var(--bg-chatbot-test);
 }
 
+[vjs-miniview-type='ai_agent'] {
+    background-color: var(--bg-chatbot-ai);
+}
 
 
 /* the palette container */
 .vjs-chatbot-palette {
-    display: flex;
-    align-items: center;
-    background-color: #f2f0ee;
-    padding:0.75rem;
-    flex-wrap: wrap;
-    border-radius: 10px;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    background-color: #F9FAFB;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
 }
 
-/**
+/*
     Items in the palette. Also applies to items that are being dragged from the palette.
  */
+/* page scope */
 .vjs-chatbot-palette-item {
-    width: 5rem;
-    padding: 0.35rem;
-    border-radius: 5px;
+    padding: 0.75rem 0.5rem;
+    border-radius: 8px;
     text-align: center;
-    border:1px solid;
-    cursor:move;
+    border: 1px solid var(--border-color);
+    cursor: grab;
+    background-color: white;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
 }
 
 .vjs-chatbot-palette-item[data-vjs-type='choice'] {
-    border-right: 10px solid var(--bg-chatbot-choice);
+    border-left: 4px solid var(--bg-chatbot-choice);
 }
 
 .vjs-chatbot-palette-item[data-vjs-type='message'] {
-    border-right: 10px solid var(--bg-chatbot-message);
+    border-left: 4px solid var(--bg-chatbot-message);
 }
 
 .vjs-chatbot-palette-item[data-vjs-type='input'] {
-    border-right: 10px solid var(--bg-chatbot-input);
+    border-left: 4px solid var(--bg-chatbot-input);
 }
 
 .vjs-chatbot-palette-item[data-vjs-type='start'] {
-    border-right: 10px solid var(--bg-chatbot-start);
+    border-left: 4px solid var(--bg-chatbot-start);
 }
 
 .vjs-chatbot-palette-item[data-vjs-type='end'] {
-    border-right: 10px solid var(--bg-chatbot-end);
+    border-left: 4px solid var(--bg-chatbot-end);
 }
 
 .vjs-chatbot-palette-item[data-vjs-type='test'] {
-    border-right: 10px solid var(--bg-chatbot-test);
+    border-left: 4px solid var(--bg-chatbot-test);
 }
+
+.vjs-chatbot-palette-item[data-vjs-type='ai_agent'] {
+    border-left: 4px solid var(--bg-chatbot-ai);
+}
+/* /page scope */
 
 /*
     targets palette items when they are in the palette container (as opposed to being dragged onto the canvas, because when they are being dragged
     onto the canvas their parent element is the document root).
  */
 .vjs-chatbot-palette .vjs-chatbot-palette-item {
-    margin:0.25rem;
+    margin: 0;
+    transition: all 0.2s ease;
 }
+
+.vjs-chatbot-palette .vjs-chatbot-palette-item:hover {
+    border-color: #9CA3AF;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
 
 
 
@@ -137,8 +174,14 @@ body * {
 }
 
 .vjs-connector-path {
-    stroke:black;
+    stroke: #94A3B8;
     stroke-width: 2px;
+    transition: stroke 0.2s ease;
+}
+
+.vjs-selected-connection .vjs-connector-path {
+    stroke: var(--bg-chatbot-message);
+    stroke-width: 3px;
 }
 
 .vjs-connector-outline {
@@ -157,11 +200,13 @@ body * {
 .vjs-label-overlay {
     z-index: 10;
     background-color: white;
-    padding: 0.25rem;
-    outline: 1px solid;
-    border-radius: 5px;
-    min-width: 80px;
-    text-align: center;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
 }
 
 /* -------------- node styles ------------------- */
@@ -172,10 +217,18 @@ body * {
 .vjs-node {
     z-index:10;
     background-color: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.vjs-react-node:hover {
-    box-shadow:0 0 10px #999;
+.vjs-node:has(.vjs-chatbot-start, .vjs-chatbot-end) {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.vjs-node:hover {
+    box-shadow: var(--shadow-lg);
 }
 
 /**
@@ -190,10 +243,10 @@ above other nodes.
  The handle used to drag an edge from certain nodes types. only visible on hover.
  */
 .vjs-chatbot-connect {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    cursor: pointer;
+    cursor: crosshair;
     position: absolute;
     bottom: 0;
     left: 50%;
@@ -201,14 +254,24 @@ above other nodes.
     transform: translate(-50%, 50%);
     z-index:50;
     background-color: white;
-    border:2px solid;
+    border: 2px solid currentColor;
+    box-shadow: var(--shadow-sm);
+    justify-content: center;
+    align-items: center;
+}
+
+.vjs-chatbot-connect::after {
+    content: '+';
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
 }
 
 /**
 show connect handle on hover.
  */
 .vjs-node:hover .vjs-chatbot-connect {
-    display:block;
+    display:flex;
 }
 
 /**
@@ -216,23 +279,25 @@ delete button, visible only when element is selected.
  */
 .vjs-delete {
     position:absolute;
-    top:-2.5rem;
-    right:-1.5rem;
-    width:15px;
-    height:15px;
-    padding:2px;
-    font-size:11px;
-    border-radius:50%;
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
     cursor:pointer;
     color:white;
     justify-content: center;
     align-items: center;
     background-color: var(--bg-chatbot-delete);
     display:none;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid white;
+    font-weight: bold;
 }
 
 .vjs-delete::after {
-    content:'x';
+    content:'\00d7';
+    font-size: 18px;
 }
 
 .vjs-selected-element .vjs-delete {
@@ -240,8 +305,8 @@ delete button, visible only when element is selected.
 }
 
 .vjs-chatbot-start, .vjs-chatbot-end {
-    width:120px;
-    height:120px;
+    width:100px;
+    height:100px;
     border-radius:50%;
     color:white;
     display:flex;
@@ -249,14 +314,16 @@ delete button, visible only when element is selected.
     justify-content: center;
     align-items: center;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.875rem;
 }
 
 .vjs-chatbot-start {
-    background-color:var(--bg-chatbot-start);
+    background: linear-gradient(135deg, var(--bg-chatbot-start), #34D399);
 }
 
 .vjs-chatbot-end {
-    background-color:var(--bg-chatbot-end);
+    background: linear-gradient(135deg, var(--bg-chatbot-end), #FB7185);
 }
 
 .vjs-chatbot-start::after {
@@ -267,24 +334,34 @@ delete button, visible only when element is selected.
     content:'END';
 }
 
-.vjs-chatbot-message, .vjs-chatbot-input, .vjs-chatbot-test, .vjs-chatbot-choice {
+.vjs-chatbot-message, .vjs-chatbot-input, .vjs-chatbot-test, .vjs-chatbot-choice, .vjs-chatbot-ai {
     display: flex;
-    padding: 1rem;
-    border-radius: 5px;
-    border:2px solid;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: white;
+    min-width: 200px;
 }
 
-.vjs-chatbot-test, .vjs-chatbot-choice {
-    padding:0;
+.vjs-chatbot-test, .vjs-chatbot-choice, .vjs-chatbot-ai {
+    padding: 0;
 }
 
 .vjs-chatbot-message {
-    width: 170px;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
+    border-top: 8px solid var(--bg-chatbot-message);
+}
+
+.vjs-chatbot-message::before {
+    content: 'MESSAGE';
+    position: absolute;
+    top: -24px;
+    left: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--bg-chatbot-message);
     text-transform: uppercase;
-    border-top: 25px solid var(--bg-chatbot-message);
-    border-color: var(--bg-chatbot-message);
 }
 
 .vjs-chatbot-message .vjs-chatbot-connect {
@@ -292,10 +369,20 @@ delete button, visible only when element is selected.
 }
 
 .vjs-chatbot-input {
-    width: 170px;
     flex-direction: column;
-    border-top: 25px solid var(--bg-chatbot-input);
-    border-color: var(--bg-chatbot-input);
+    border-top: 8px solid var(--bg-chatbot-input);
+    gap: 0.75rem;
+}
+
+.vjs-chatbot-input::before {
+    content: 'USER INPUT';
+    position: absolute;
+    top: -24px;
+    left: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--bg-chatbot-input);
+    text-transform: uppercase;
 }
 
 .vjs-chatbot-input .vjs-chatbot-connect {
@@ -303,15 +390,29 @@ delete button, visible only when element is selected.
 }
 
 .vjs-chatbot-input textarea {
-    margin-top: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem;
+    font-family: inherit;
+    font-size: 0.875rem;
     resize: none;
+    background-color: #F9FAFB;
 }
 
 .vjs-chatbot-choice {
-    width: 170px;
-    border-top: 25px solid var(--bg-chatbot-choice);
-    border-color: var(--bg-chatbot-choice);
+    border-top: 8px solid var(--bg-chatbot-choice);
     flex-direction: column;
+}
+
+.vjs-chatbot-choice::before {
+    content: 'CHOICE';
+    position: absolute;
+    top: -24px;
+    left: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--bg-chatbot-choice);
+    text-transform: uppercase;
 }
 
 .vjs-chatbot-choice .vjs-chatbot-connect {
@@ -319,40 +420,97 @@ delete button, visible only when element is selected.
 }
 
 .vjs-chatbot-test {
-    width: 170px;
-    border-top: 25px solid var(--bg-chatbot-test);
-    border-color: var(--bg-chatbot-test);
+    border-top: 8px solid var(--bg-chatbot-test);
     flex-direction: column;
+}
+
+.vjs-chatbot-test::before {
+    content: 'CONDITION';
+    position: absolute;
+    top: -24px;
+    left: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--bg-chatbot-test);
+    text-transform: uppercase;
 }
 
 .vjs-chatbot-choice-option {
     display: flex;
     align-items: center;
-    margin: 3px 0;
+    margin: 0;
     background-color: var(--bg-chatbot-choice-option);
-    padding: 5px 10px;
-    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
     cursor: pointer;
-    font-size: 12px;
-    color: #30312e;
-    border-right:4px solid white;
-    border-left:4px solid white;
+    font-size: 0.8125rem;
+    color: var(--text-main);
+    transition: background-color 0.2s ease;
+}
+
+.vjs-chatbot-choice-option:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.vjs-chatbot-choice-option:hover {
+    background-color: #F3F4F6;
 }
 
 .vjs-chatbot-test .vjs-chatbot-choice-option {
     background-color: var(--bg-chatbot-test-option);
 }
 
-.vjs-choice-add + .vjs-chatbot-choice-option {
-    margin-top:10px;
+.vjs-chatbot-ai {
+    border-top: 8px solid var(--bg-chatbot-ai);
+    flex-direction: column;
+}
+
+.vjs-chatbot-ai-header {
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vjs-chatbot-ai-icon {
+    font-size: 1.1rem;
+}
+
+.vjs-chatbot-ai-title {
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--bg-chatbot-ai);
+    text-transform: uppercase;
+}
+
+.vjs-chatbot-ai .vjs-chatbot-choice-option {
+    background-color: white;
 }
 
 .vjs-choice-add, .vjs-test-add {
     position: absolute;
-    top: -21px;
-    right: 0.5rem;
-    color: white;
+    top: -30px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
     cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.vjs-choice-add:hover, .vjs-test-add:hover {
+    color: var(--text-main);
+    border-color: #9CA3AF;
 }
 
 .vjs-choice-add::after, .vjs-test-add::after {
@@ -362,16 +520,24 @@ delete button, visible only when element is selected.
 .vjs-choice-delete {
     margin-left:auto;
     cursor: pointer;
-    margin-right: 10px;
+    color: var(--text-muted);
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+}
+
+.vjs-choice-delete:hover {
+    opacity: 1;
+    color: var(--bg-chatbot-delete);
 }
 
 .vjs-choice-delete::after {
-    content:'x';
+    content:'\00d7';
+    font-size: 16px;
 }
 
 .vjs-drag-hover {
-    border-color: #0db4f4;
-    box-shadow:0 0 10px #bbb;
+    outline: 2px solid #3B82F6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
 }
 
 /* --------------- inspector styles ------------------- */
@@ -379,19 +545,38 @@ delete button, visible only when element is selected.
 .vjs-chatbot-inspector {
     display: flex;
     flex-direction: column;
-    padding: 0.75rem;
-    background-color: #f2f0ee;
-    margin: 1rem 0;
-    border-radius: 10px;
+    padding: 1rem;
+    background-color: #F9FAFB;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
 }
 
-.vjs-chatbot-inspector input[type='text'] {
-    height:40px;
-    margin:0.25rem 0;
+.vjs-chatbot-inspector label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.vjs-chatbot-inspector input[type='text'], .vjs-chatbot-inspector input[type='range'], .vjs-chatbot-inspector input[type='number'], .vjs-chatbot-inspector select, .vjs-chatbot-inspector textarea {
+    height: 38px;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+}
+
+.vjs-chatbot-inspector input[type='text']:focus, .vjs-chatbot-inspector input[type='range']:focus, .vjs-chatbot-inspector input[type='number']:focus, .vjs-chatbot-inspector select:focus, .vjs-chatbot-inspector textarea:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
 }
 
 .vjs-selected-element {
-    outline: 6px solid cornflowerblue;
-    outline-offset: 0.5rem;
+    outline: 2px solid #3B82F6;
+    outline-offset: 4px;
     z-index: 12;
 }

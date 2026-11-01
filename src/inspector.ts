@@ -7,13 +7,14 @@ import {
 } from "@visuallyjs/browser-ui"
 
 import {
-    ACTION_TEST, ACTION_MESSAGE, ACTION_CHOICE, ACTION_INPUT, START, END
+    ACTION_TEST, ACTION_MESSAGE, ACTION_AI, ACTION_CHOICE, ACTION_INPUT, START, END
 } from "./constants"
 
 const CHOICE_PORT = "choicePort"
 const EDGE = "edge"
 
 const inspectorTemplates:Record<string, string> = {
+    [ACTION_AI]: `<div class="vjs-chatbot-inspector"><span>Node Label:</span><input type="text" vjs-att="label"/><span>Model Selection:</span><select vjs-att="model"><option value="gpt-4o">gpt-4o</option><option value="gpt-4o-mini">gpt-4o-mini</option><option value="claude-3-5-sonnet">claude-3-5-sonnet</option><option value="custom-llm-api">custom-llm-api</option></select><span>System Prompt:</span><textarea vjs-att="systemPrompt" rows="3"/><span>User Prompt / Input Binding:</span><textarea vjs-att="userPrompt" rows="3"/><span>Temperature:</span><input type="range" vjs-att="temperature" min="0" max="1" step="0.1"/><span>Max Tokens:</span><input type="number" vjs-att="maxTokens"/><span>Output Variable:</span><input type="text" vjs-att="outputVariable"/></div>`,
     [ACTION_MESSAGE]: `
         <div class="vjs-chatbot-inspector">
             <span>Message:</span>

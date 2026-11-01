@@ -1,9 +1,10 @@
 import {PlainArrowOverlay, EVENT_TAP, AnchorLocations, type OverlayVisibility} from "@visuallyjs/browser-ui";
-import { ACTION_CHOICE, ACTION_INPUT, ACTION_MESSAGE, ACTION_TEST, END, SELECTABLE, START } from "./constants.js";
+import { ACTION_AI, ACTION_CHOICE, ACTION_INPUT, ACTION_MESSAGE, ACTION_TEST, END, SELECTABLE, START } from "./constants.js";
 import { nodeTemplates } from "./node-templates";
 
 const viewOptions = {
     nodes: {
+        [ACTION_AI]: {parent:SELECTABLE,template:nodeTemplates[ACTION_AI]},
         [SELECTABLE]: {
             events: {
                 [EVENT_TAP]: (p: any) => {

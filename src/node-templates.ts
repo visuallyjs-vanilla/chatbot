@@ -1,6 +1,7 @@
-import { ACTION_CHOICE, ACTION_INPUT, ACTION_MESSAGE, ACTION_TEST, START, END } from "./constants"
+import { ACTION_AI, ACTION_CHOICE, ACTION_INPUT, ACTION_MESSAGE, ACTION_TEST, START, END } from "./constants"
 
 export const nodeTemplates = {
+    [ACTION_AI]: `<div class="vjs-chatbot-ai" data-vjs-target="true"><div class="vjs-delete"/><div class="vjs-chatbot-ai-header"><span class="vjs-chatbot-ai-icon">✨</span><span class="vjs-chatbot-ai-title">{{label || 'AI Prompt / Agent'}}</span></div><div class="vjs-chatbot-ai-body"><r-each in="choices" key="id"><div class="vjs-chatbot-choice-option" data-vjs-source="true" data-vjs-port-type="choice" data-vjs-port="{{id}}">{{label}}</div></r-each></div></div>`,
     [START]: `
         <div class="vjs-chatbot-start" data-vjs-source="true">
             <div class="vjs-chatbot-start-icon"/>

@@ -1,7 +1,7 @@
 import {CHOICES} from "./constants.js";
 import {isPort} from "@visuallyjs/browser-ui";
 
-function ensureNotEdgeFromPortToParent(src, target) {
+function ensureNotEdgeFromPortToParent(src: import("@visuallyjs/browser-ui").Vertex, target: import("@visuallyjs/browser-ui").Vertex) {
     const sourceIsPort = isPort(src), targetIsPort = isPort(target)
     return (!sourceIsPort && !targetIsPort) ||
         (sourceIsPort && src.getParent() !== target) ||
