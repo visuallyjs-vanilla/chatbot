@@ -1,5 +1,7 @@
 import {BackgroundPlugin, GeneratedGridBackground, LassoPlugin} from "@visuallyjs/browser-ui";
 
+import viewOptions, { edgeTypes } from './view-options'
+
 /**
  * Render options control the basic behaviour and appearance of the UI. There are a lot of render options available,
  * and we'd encourage you to read the docs for a full overview, but we've included a few here to give you some
@@ -7,6 +9,10 @@ import {BackgroundPlugin, GeneratedGridBackground, LassoPlugin} from "@visuallyj
  */
 const renderOptions = {
 
+    // mappings of node types to components, events etc
+    vertices: { ...viewOptions, dragOptions: {
+        cssFilter:".vjs-choice-add, .vjs-delete"
+    } },
     // Plugins to use in the canvas.
     plugins:[
         // For plugins that do not need any config, you can just supply their type id.
@@ -20,15 +26,14 @@ const renderOptions = {
             }
         }
     ],
-    activeFiltering:true,
     zoomToFit:true,
     consumeRightClick:false,
-    edges:{
+    edges: {
+        types: edgeTypes,
+        activeFiltering: true,
         paintOutline: true
     },
-    dragOptions:{
-        cssFilter:".vjs-choice-add, .vjs-delete"
-    }
+
 }
 
 export default renderOptions

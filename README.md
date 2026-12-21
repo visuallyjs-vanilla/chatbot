@@ -1,9 +1,11 @@
-# Chatbot Builder  - VisuallyJs React
+# Chatbot in vanilla TypeScript
 
-A Chatbot Builder is a tool or platform that allows users to design, develop, and deploy chatbots without extensive coding knowledge. It provides a visual interface to define the conversation flow, decision points, and responses of a chatbot.
+Design a conversation and try its paths in Test Chat.
 
-https://visuallyjs.com/demonstrations/chatbot
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run typecheck` to check the TypeScript. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Choose Test Chat and enter a refund request. Restart to test another branch.
 
-![Chatbot Screenshot](https://static.visuallyjs.com/img/app-card/chatbot-2400.png)
+Run `npm test` for the automated checks.
+
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.
