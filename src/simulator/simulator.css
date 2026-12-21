@@ -1,0 +1,247 @@
+.vjs-chat-sim-trigger {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 60;
+    appearance: none;
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.vjs-chat-sim-trigger:hover {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.vjs-chat-sim-trigger-active {
+    background-color: #1f2937;
+    color: #ffffff;
+    border-color: #1f2937;
+}
+
+.vjs-chat-sim-trigger-active:hover {
+    background-color: #111827;
+    border-color: #111827;
+}
+
+.vjs-chat-sim-drawer {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 70;
+    width: 340px;
+    max-height: 460px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.vjs-chat-sim-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.vjs-chat-sim-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.vjs-chat-sim-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vjs-chat-sim-btn {
+    appearance: none;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+.vjs-chat-sim-btn:hover {
+    background-color: #f3f4f6;
+}
+
+.vjs-chat-sim-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.vjs-chat-sim-close:hover {
+    color: #111827;
+    background-color: #e5e7eb;
+}
+
+.vjs-chat-sim-log {
+    flex: 1;
+    min-height: 180px;
+    max-height: 290px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #ffffff;
+}
+
+.vjs-chat-sim-msg {
+    max-width: 85%;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.vjs-chat-sim-msg-bot {
+    align-self: flex-start;
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.vjs-chat-sim-msg-user {
+    align-self: flex-end;
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.vjs-chat-sim-msg-system {
+    align-self: center;
+    max-width: 95%;
+    font-size: 11.5px;
+    color: #4b5563;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.vjs-chat-sim-ended {
+    align-self: center;
+    font-size: 11.5px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.vjs-chat-sim-error {
+    font-size: 12.5px;
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.vjs-chat-sim-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    border-top: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.vjs-chat-sim-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #111827;
+    background-color: #ffffff;
+}
+
+.vjs-chat-sim-input-row input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.vjs-chat-sim-input-row button {
+    appearance: none;
+    border: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.vjs-chat-sim-input-row button:hover {
+    background-color: #1d4ed8;
+}
+
+.vjs-chat-sim-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    border-top: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.vjs-chat-sim-choice-btn {
+    appearance: none;
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.vjs-chat-sim-choice-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.vjs-chat-sim-choice-suggested {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.vjs-chat-sim-choice-suggested:hover {
+    background-color: #dbeafe;
+}
