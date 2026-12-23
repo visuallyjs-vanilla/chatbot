@@ -8,6 +8,8 @@ ready: true
 
 Visually design chatbot conversations with drag-and-drop messages, user input, multiple-choice responses, conditional branching, configurable variables and a built-in chat simulator for testing conversation flows.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 The surface model owns the conversation diagram. The simulator reads an export of that graph when a session starts. The transcript, pending reply and current node belong to that session. Restart after a diagram edit to test the latest graph.
